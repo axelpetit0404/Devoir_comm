@@ -1,0 +1,126 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #122453;
+    background-color: #dce8ff;
+    background-image: url("image/Comment fonctionne l’IA _.png");
+    background-position: center top;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+}
+
+/* Le titre est déjà dessiné dans l’image de fond. */
+.titre-page {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 19vw, 18rem);
+    align-items: start;
+    gap: 1rem;
+    padding: 14vw 9vw 2rem 31vw;
+}
+
+.menu {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0.65rem;
+    border: 2px solid #154c8b;
+    border-radius: 1.25rem;
+    background-color: #f5f8ff;
+    box-shadow: 0 4px 0 #154c8b;
+}
+
+.menu details + details {
+    margin-top: 0.5rem;
+}
+
+.menu details details {
+    margin: 0.5rem 0 0 0.55rem;
+}
+
+.menu summary,
+.menu a {
+    padding: 0.65rem;
+    border-radius: 0.75rem;
+}
+
+.menu summary {
+    background-color: #dce8ff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu > details > summary {
+    color: white;
+    background-color: #154c8b;
+}
+
+.menu > details[open] > summary {
+    color: #122453;
+    background-color: #ffd35a;
+}
+
+.menu a {
+    display: block;
+    margin-left: 0.55rem;
+    color: #15447d;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    background-color: #e5dcff;
+}
+
+.illustration {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    height: clamp(17rem, 29vw, 34rem);
+    padding: 1rem;
+    border: 2px solid #154c8b;
+    border-radius: 1.5rem;
+    background-color: rgb(255 255 255 / 90%);
+    text-align: center;
+}
+
+.illustration img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.illustration img:target {
+    display: block;
+}
+
+.illustration img:target ~ p {
+    display: none;
+}
+
+@media (max-width: 56rem) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        padding: calc(56.3vw + 1rem) 1rem 2rem;
+    }
+
+    .menu,
+    .illustration {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
